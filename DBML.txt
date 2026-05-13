@@ -1,0 +1,120 @@
+TABLE Adresa {
+    adresa varchar(255) pk [ref: > Clovek.adresa_aktualni, ref: > Clovek.adresa_trvala, ref: > Zlocin.misto_zlocinu, ref: > Dukaz.misto_ziskani]
+    ulice varchar(255) [not null]
+    cislo_popisne varchar(20) [not null]
+    mesto varchar(255) [not null]
+    psc varchar(20) [not null]
+    stat varchar(255) [not null]
+}
+
+Table Clovek {
+  cid int pk [not null, ref: > Dukaz.zodpovedna_osoba]
+  rodne_cislo varchar(10) [not null]
+  jmeno varchar(255) [not null]
+  prijmeni varchar(31) [not null]
+  datum_narozeni date [not null]
+  misto_narozeni varchar(255) [pk, not null] 
+  pohlavi char [not null]
+  statni_obcanstvi varchar(255) [not null]
+  adresa_trvala varchar(255) [not null]
+  adresa_aktualni varchar(255) [not null]
+  vyska int [not null]
+  vaha int [not null]
+  barva_oci varchar(31) [not null]
+  barva_vlasu varchar(31) [null]
+  zvlastni_znaky text [null]
+  rizikovy_level int [not null]
+  pocet_pripadu int [not null]
+  pocet_odsouzeni int [not null]
+  datum_registrace date [not null]
+  posledni_aktualizace timestamp [not null]
+  autor_posledni_aktualizace varchar(255) [not null]
+  poznamky text [null] 
+  interni_komentar text [null]
+}
+
+Table Pripad {
+  pid int [pk, not null]
+  cislo_pripadu varchar(10) [not null]
+  datum_zahajeni date [not null]
+  datum_ukonceni date [null]
+  stav varchar(255) [not null]
+  priorita int [not null]
+  typ_pripadu varchar(255) [not null]
+  popis text [null]
+  poznamky text [null]
+  vedouci_pripad varchar(255) [not null]
+  posledni_aktualizace timestamp [not null]
+  autor_posledni_aktualizace varchar(255) [not null]
+}
+
+Table Zlocin {
+  zid int [pk, not null]
+  zavaznost int [not null]
+  nazev varchar(255) [not null]
+  typ varchar(255) [not null]
+  popis text [null]
+  datum_zlocinu date [not null]
+  misto_zlocinu varchar(255) [not null]
+  trestni_stupen varchar(31) [not null]
+  posledni_aktualizace timestamp [not null]
+  autor_posledni_aktualizace varchar(255) [not null]
+}
+
+Table Dukaz {
+  evid int [pk, not null]
+  typ varchar(255) [not null]
+  popis text [not null]
+  datum_ziskani date [not null]
+  misto_ziskani varchar(255) [not null]
+  zodpovedna_osoba int [not null]
+  stav varchar(255) [not null]
+  datum_registrace date [not null]
+  posledni_aktualizace timestamp [not null]
+  autor_posledni_aktualizace varchar(255) [not null]
+  poznamky text [null]
+}
+
+Table Dusledek {
+  cons_id int [pk, not null]
+  nazev varchar(63) [not null]
+  typ varchar(63) [not null]
+  delka int [null]
+  podminky text [null]
+  popis text [null]
+  posledni_aktualizace timestamp [not null]
+  autor_posledni_aktualizace varchar(255) [not null]
+  poznamky text [null]
+}
+
+Table Role {
+  roid int [pk, not null]
+  nazev varchar(63) [not null]
+  popis text [null]
+  aktivni bit [not null]
+  posledni_aktualizace timestamp [not null]
+  autor_posledni_aktualizace varchar(255)
+  poznamky text [null]
+}
+
+Table Clovek_Pripad {
+  cid int [ref: > Clovek.cid, null]
+  pid int [ref: > Pripad.pid, not null]
+  roid int [ref: > Role.roid, not null]
+}
+
+Table Pripad_Zlocin {
+  pid int [ref: > Pripad.pid, not null]
+  zid int [ref: > Zlocin.zid, not null]
+}
+
+Table Pripad_Dukaz {
+  pid int [ref: > Pripad.pid, not null]
+  evid int [ref: > Dukaz.evid, null]
+}
+
+Table Dusledek_Pripad {
+  cid int [ref: > Clovek.cid, not null]
+  pid int [ref: > Pripad.pid, not null]
+  cons_id int [ref: > Dusledek.cons_id, not null]
+}

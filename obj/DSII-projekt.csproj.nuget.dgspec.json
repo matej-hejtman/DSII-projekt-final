@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "restore": {
+    "/home/matt/Desktop/DSII-projekt/DSII-projekt.csproj": {}
+  },
+  "projects": {
+    "/home/matt/Desktop/DSII-projekt/DSII-projekt.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/matt/Desktop/DSII-projekt/DSII-projekt.csproj",
+        "projectName": "DSII-projekt",
+        "projectPath": "/home/matt/Desktop/DSII-projekt/DSII-projekt.csproj",
+        "packagesPath": "/home/matt/.nuget/packages/",
+        "outputPath": "/home/matt/Desktop/DSII-projekt/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/matt/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.Data.SqlClient": {
+              "target": "Package",
+              "version": "[7.0.1, )"
+            },
+            "System.Configuration.ConfigurationManager": {
+              "target": "Package",
+              "version": "[10.0.8, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/8.0.126/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}
